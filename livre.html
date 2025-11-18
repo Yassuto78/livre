@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Livre</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="initBook()">
+
+<!-- ✨ ÉCRAN CINÉMATIQUE AVANT LE LIVRE -->
+<div id="cinematic-overlay" class="cinematic-overlay">
+    <div id="cinematic-text" class="cinematic-text"></div>
+
+    <div id="plume-container" class="plume-container hidden">
+        <div class="plume-static-text">Ce livre t’appartient.</div>
+        <div class="plume-writing">
+            <span id="plume-name"></span>
+            <span class="plume-cursor"></span>
+        </div>
+        <div class="plume-icon"></div>
+    </div>
+</div>
+
+<header class="header">
+    Poèmes pour <span id="nameHeader">Lina</span> 💛
+    <button class="night-toggle" onclick="toggleNight()">🌙</button>
+</header>
+
+<!-- PAGE D’INTRO -->
+<div id="intro-screen" class="intro">
+    <h1>À <span id="nameIntro">Lina</span></h1>
+    <p>
+        Ce livre est un bout de mon cœur,<br>
+        écrit pour toi, avec toi, à cause de toi.
+    </p>
+
+    <div class="intro-name-box">
+        <label for="nameInput">Comment dois-je t’appeler ?</label>
+        <input id="nameInput" type="text" placeholder="Lina">
+        <button class="small-btn" onclick="setNameFromInput()">Valider</button>
+    </div>
+
+    <button class="title-btn" onclick="startBook()">Commencer</button>
+</div>
+
+<!-- CONTENEUR DU LIVRE -->
+<div id="book-wrapper" class="book-wrapper hidden">
+    <!-- Ruban / marque-page -->
+    <div class="bookmark" id="bookmark"></div>
+
+    <div class="book opening" id="book">
+        <div class="page page-left textured" id="page-left-wrapper">
+            <img id="page-left" src="" alt="Page gauche">
+        </div>
+
+        <div class="book-gutter"></div>
+
+        <div class="page page-right textured" id="page-right-wrapper">
+            <img id="page-right" src="" alt="Page droite">
+        </div>
+    </div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls hidden" id="controls">
+    <button onclick="prevPages()">◀</button>
+    <button onclick="nextPages()">▶</button>
+    <button onclick="openToc()">Sommaire</button>
+    <button onclick="toggleFullscreen()">Grand écran</button>
+    <button onclick="goHome()">Fermer le livre</button>
+</div>
+
+<!-- SOMMAIRE -->
+<div id="toc-overlay" class="overlay hidden">
+    <div class="overlay-content">
+        <h2>Sommaire</h2>
+        <ul id="toc-list"></ul>
+        <button class="small-btn" onclick="closeToc()">Fermer</button>
+    </div>
+</div>
+
+<!-- ÉCRAN DE FIN -->
+<div id="end-screen" class="overlay hidden">
+    <div class="overlay-content end-content">
+        <h2>Fin du livre</h2>
+        <p>
+            Merci d’avoir tourné ces pages avec moi.<br>
+            Une partie de mon cœur vit dans ce livre,<br>
+            l’autre vit en toi.
+        </p>
+        <div class="heart-beat">❤️</div>
+        <button class="title-btn" onclick="goHome()">Revenir à l’accueil</button>
+    </div>
+</div>
+
+<!-- CONTENEURS EFFETS VISUELS -->
+<div id="sparkles-container"></div>
+<div id="petals-container"></div>
+<div id="quotes-container"></div>
+
+<!-- SON DE PAGE -->
+<audio id="pageSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3da8f3a4be.mp3?filename=page-turn-110281.mp3"></audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>

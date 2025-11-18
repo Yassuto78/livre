@@ -1,0 +1,600 @@
+/* -----------------------------------------
+   POLICES & GLOBAL
+------------------------------------------*/
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&display=swap');
+
+:root {
+    --gold: #c9a86a;
+    --bg-cream: #f8f4ec;
+    --paper: #fbf9f3;
+    --text-main: #3a2f2f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg-cream);
+    font-family: "Cormorant Garamond", serif;
+    color: var(--text-main);
+    transition: background 0.5s, color 0.5s;
+    cursor: default;
+}
+
+/* MODE NUIT */
+body.night {
+    background: #1a1714;
+    color: #e8d8b9;
+}
+
+/* -----------------------------------------
+   HEADER
+------------------------------------------*/
+.header {
+    position: relative;
+    text-align: center;
+    padding: 20px;
+    background: #ffffff;
+    border-bottom: 3px solid var(--gold);
+    font-size: 30px;
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    z-index: 10;
+}
+
+.night-toggle {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* -----------------------------------------
+   ACCUEIL (index)
+------------------------------------------*/
+.center-box-home-cover {
+    width: 420px;
+    margin: 80px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 25px;
+    border: 1px solid #e6ddcf;
+    box-shadow: 0 0 25px rgba(0,0,0,0.20);
+    text-align: center;
+}
+
+.cover-image {
+    width: 90%;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.cover-image:hover {
+    transform: scale(1.04);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Boutons principaux */
+.title-btn {
+    background: #ffffff;
+    border: 2px solid var(--gold);
+    border-radius: 50px;
+    padding: 12px 32px;
+    margin-top: 18px;
+    font-size: 22px;
+    font-family: "Playfair Display", serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.title-btn:hover {
+    background: var(--gold);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Petits boutons */
+.small-btn {
+    background: #ffffff;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: "Playfair Display";
+    transition: 0.3s;
+}
+
+.small-btn:hover {
+    background: var(--gold);
+    color: #fff;
+}
+
+/* -----------------------------------------
+   INTRO ÉCRAN
+------------------------------------------*/
+.intro {
+    text-align: center;
+    padding-top: 100px;
+    font-family: "Playfair Display", serif;
+}
+
+.intro h1 {
+    font-size: 56px;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.intro p {
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+.intro-name-box {
+    margin-bottom: 20px;
+}
+
+.intro-name-box label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+#nameInput {
+    padding: 8px 12px;
+    font-size: 18px;
+    border-radius: 20px;
+    border: 1px solid var(--gold);
+    outline: none;
+    font-family: "Cormorant Garamond";
+}
+
+/* -----------------------------------------
+   HIDDEN UTILS
+------------------------------------------*/
+.hidden {
+    display: none !important;
+}
+
+/* -----------------------------------------
+   LIVRE
+------------------------------------------*/
+.book-wrapper {
+    margin: 40px auto;
+    max-width: 1100px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e4d7c7;
+    box-shadow: 0 0 40px rgba(201,168,106,0.45);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glow doré qui suit la souris (via JS avec CSS vars) */
+.book-wrapper {
+    --mx: 50%;
+    --my: 50%;
+    box-shadow:
+      0 0 40px rgba(201,168,106,0.45),
+      0 0 70px rgba(201,168,106,0.15),
+      0 0 100px rgba(0,0,0,0.20);
+}
+
+/* Marque-page (ruban) */
+.bookmark {
+    position: absolute;
+    right: 40px;
+    top: -25px;
+    width: 22px;
+    height: 90px;
+    background: linear-gradient(180deg, var(--gold), #fbe4b3);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    transition: transform 0.4s;
+}
+
+/* Mouvement léger du ruban */
+.bookmark.move {
+    transform: translateY(8px);
+}
+
+/* Livre ouvert */
+.book {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 24px;
+    perspective: 1600px;
+    transition: transform 0.6s, opacity 0.6s;
+}
+
+/* Ouverture du livre */
+.book.opening {
+    animation: openBook 0.9s ease forwards;
+}
+
+@keyframes openBook {
+    from { transform: rotateY(35deg); opacity: 0; }
+    to { transform: rotateY(0); opacity: 1; }
+}
+
+/* Fermeture du livre (vers l'accueil) */
+.book.closing {
+    animation: closeBook 0.7s ease forwards;
+}
+
+@keyframes closeBook {
+    from { transform: rotateY(0); opacity: 1; }
+    to { transform: rotateY(40deg); opacity: 0; }
+}
+
+/* Pages */
+.page {
+    flex: 1;
+    background: var(--paper);
+    border-radius: 20px;
+    border: 1px solid #e8dece;
+    box-shadow:
+        inset 0 0 25px rgba(0,0,0,0.12),
+        0 5px 18px rgba(0,0,0,0.22);
+    padding: 6px;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    position: relative;
+    cursor: zoom-in; /* mode loupe */
+}
+
+/* Effet vieille page usée */
+.page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(0,0,0,0.06), transparent 60%),
+                radial-gradient(circle at bottom right, rgba(0,0,0,0.05), transparent 60%);
+    pointer-events: none;
+}
+
+/* Texture papier */
+.textured {
+    background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+}
+
+/* Image page */
+.page img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: opacity 0.4s;
+    position: relative;
+    z-index: 1;
+}
+
+/* Halo doré qui réagit à la souris */
+.page::after {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(201,168,106,0.18), transparent 60%);
+    mix-blend-mode: screen;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* Gouttière */
+.book-gutter {
+    width: 20px;
+    background: linear-gradient(#e2c9a6, var(--gold));
+    border-radius: 12px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.25);
+}
+
+/* Zoom pleine page */
+body.zoom-active {
+    overflow: hidden;
+}
+
+.page.zoomed {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 80vw;
+    height: 80vh;
+    transform: translate(-50%, -50%) scale(1.02);
+    z-index: 1000;
+    cursor: zoom-out;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+/* Animation swipe */
+.book.turn-right {
+    animation: swipeRight 0.5s ease;
+}
+.book.turn-left {
+    animation: swipeLeft 0.5s ease;
+}
+
+@keyframes swipeRight {
+    from { transform: translateX(0); }
+    to { transform: translateX(-30px); }
+}
+@keyframes swipeLeft {
+    from { transform: translateX(0); }
+    to { transform: translateX(30px); }
+}
+
+/* -----------------------------------------
+   CONTROLES
+------------------------------------------*/
+.controls {
+    text-align: center;
+    margin: 25px 0 40px;
+}
+
+.controls button {
+    padding: 10px 24px;
+    margin: 4px;
+    font-size: 18px;
+    font-family: "Playfair Display", serif;
+    border-radius: 40px;
+    border: 2px solid var(--gold);
+    background: #ffffff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.controls button:hover {
+    background: var(--gold);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* -----------------------------------------
+   OVERLAYS (Sommaire, Fin)
+------------------------------------------*/
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.60);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 900;
+}
+
+.overlay-content {
+    background: #fffaf1;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #e4d7c7;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0,0,0,0.25);
+    font-family: "Playfair Display";
+}
+
+.overlay-content h2 {
+    margin-top: 0;
+    color: var(--gold);
+}
+
+/* Sommaire liste */
+#toc-list {
+    list-style: none;
+    margin: 15px 0 20px;
+    padding: 0;
+    text-align: left;
+}
+
+#toc-list li {
+    padding: 6px 0;
+    cursor: pointer;
+    font-size: 18px;
+    position: relative;
+}
+
+#toc-list li::before {
+    content: "• ";
+    color: var(--gold);
+}
+
+/* Fin du livre */
+.end-content p {
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.heart-beat {
+    font-size: 36px;
+    margin: 15px 0;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* -----------------------------------------
+   PARTICULES : paillettes & pétales
+------------------------------------------*/
+#sparkles-container,
+#petals-container,
+#quotes-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, var(--gold) 60%, transparent 100%);
+    opacity: 0;
+    animation: sparkleFloat 4s linear infinite;
+}
+
+@keyframes sparkleFloat {
+    0% { opacity: 0; transform: translateY(0) scale(0.8); }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-80px) scale(1.2); }
+}
+
+.petal {
+    position: absolute;
+    width: 18px;
+    height: 24px;
+    background: radial-gradient(circle at 30% 30%, #ffe6ef, #f29ac3);
+    border-radius: 60% 40% 60% 40%;
+    opacity: 0.9;
+    animation: petalFall 8s linear infinite;
+}
+
+@keyframes petalFall {
+    0% { transform: translateY(-40px) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.9; }
+    100% { transform: translateY(110vh) translateX(60px) rotate(140deg); opacity: 0; }
+}
+
+/* -----------------------------------------
+   QUOTES FLOTTANTES
+------------------------------------------*/
+.quote {
+    position: absolute;
+    font-family: "Playfair Display";
+    font-size: 18px;
+    color: rgba(58,47,47,0.9);
+    text-shadow: 0 2px 4px rgba(255,255,255,0.9);
+    opacity: 0;
+    animation: quoteFloat 9s ease-out forwards;
+}
+
+body.night .quote {
+    color: #f2e0c0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+}
+
+@keyframes quoteFloat {
+    0% { opacity: 0; transform: translateY(20px); }
+    15% { opacity: 1; }
+    80% { opacity: 1; transform: translateY(-20px); }
+    100% { opacity: 0; transform: translateY(-40px); }
+}
+
+/* -----------------------------------------
+   RESPONSIVE
+------------------------------------------*/
+@media (max-width: 850px) {
+    .book {
+        flex-direction: column;
+    }
+    .book-gutter {
+        display: none;
+    }
+    .page {
+        height: 60vh;
+    }
+}
+
+/* -----------------------------------------
+   ÉCRAN CINÉMATIQUE + PLUME
+------------------------------------------*/
+.cinematic-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #1c1412 0%, #000 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #f5e1c4;
+    font-family: "Playfair Display", serif;
+    text-align: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.cinematic-text {
+    font-size: 22px;
+    max-width: 650px;
+    opacity: 0;
+    transition: opacity 1s;
+    line-height: 1.6;
+}
+
+.cinematic-text.show {
+    opacity: 1;
+}
+
+/* Plume + écriture du prénom */
+.plume-container {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.plume-static-text {
+    font-size: 20px;
+    color: #f8e7c4;
+}
+
+.plume-writing {
+    font-size: 32px;
+    border-bottom: 1px solid var(--gold);
+    padding: 6px 22px 10px;
+    min-width: 220px;
+    letter-spacing: 3px;
+    position: relative;
+}
+
+.plume-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 32px;
+    background: #f8e7c4;
+    margin-left: 5px;
+    animation: cursorBlink 0.8s infinite;
+}
+
+@keyframes cursorBlink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* pseudo plume */
+.plume-icon {
+    width: 45px;
+    height: 90px;
+    background: linear-gradient(140deg, #fbe6a5, #d2a85d);
+    border-radius: 0 100% 100% 100%;
+    transform: rotate(25deg);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.55);
+    animation: plumeMove 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes plumeMove {
+    from { transform: rotate(25deg) translateY(0); }
+    to   { transform: rotate(30deg) translateY(6px); }
+}
+
+/* cacher tout écran ciné proprement */
+.cinematic-overlay.hidden {
+    display: none !important;
+}
